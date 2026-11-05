@@ -466,7 +466,7 @@ a {
 .pillar-pill {
     background: rgba(22, 25, 31, 0.88);
     border: 1px solid rgba(235, 195, 125, 0.3);
-    padding: 0.65rem 1.35rem;
+    padding: 0.6rem 1.35rem;
     border-radius: var(--radius-md);
     font-weight: 600;
     font-size: 0.95rem;
@@ -474,15 +474,28 @@ a {
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.65rem;
     transition: var(--transition);
+}
+
+.pillar-pill-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 6px rgba(235, 195, 125, 0.45));
+    transition: transform 0.3s ease;
+    display: block;
 }
 
 .pillar-pill:hover {
     border-color: var(--accent-gold-champagne);
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 15px rgba(235, 195, 125, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 15px rgba(235, 195, 125, 0.25);
     color: var(--accent-gold-light);
+}
+
+.pillar-pill:hover .pillar-pill-icon {
+    transform: scale(1.15) rotate(5deg);
 }
 
 /* ==========================================================================
