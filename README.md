@@ -29,11 +29,14 @@ Du musst kein Entwickler sein! Folge einfach diesen Schritten:
 
 ### Schritt 3: Dateien hochladen
 1. Klicke auf der leeren Repository-Seite auf den Link **uploading an existing file** (oder *Add file ➔ Upload files*).
-2. Ziehe **alle Dateien und den Ordner `icons`** aus diesem Ordner per Drag & Drop in das Fenster:
+2. Ziehe **alle Dateien** aus diesem Ordner per Drag & Drop in das Fenster (alles liegt flach in einem Ordner):
    - `index.html` (Hauptseite)
    - `fragebogen.html` (Diagnose-Fragebogen)
    - `feedback.html` (Erfahrungsbericht & Feedback)
-   - `icons/` (Der Ordner mit den 4 neuen Gold-Icons)
+   - `icon_energiemanagement.png` (Gold-Icon 1)
+   - `icon_struktur.png` (Gold-Icon 2)
+   - `icon_weibliche_leichtigkeit.png` (Gold-Icon 3)
+   - `icon_praktische_impulse.png` (Gold-Icon 4)
    - `julia-geneberg.jpg` (Dein Profilfoto)
    - `julia-about-1.jpg` (Story-Foto 1 - IT & Studium)
    - `julia-about-2.jpg` (Story-Foto 2 - Lebensfreude & Leichtigkeit)
