@@ -10,20 +10,23 @@
     <link rel="stylesheet" href="style.css">
     <style>
         .form-page-header {
-            padding: 9rem 0 3rem;
+            padding: 9.5rem 0 3.5rem;
             text-align: center;
         }
         .form-section-card {
-            background: #FFF;
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border-radius: var(--radius-lg);
             padding: 2.5rem;
             margin-bottom: 2.5rem;
-            border: 1px solid var(--border-light);
+            border: 1px solid var(--border-gold);
             box-shadow: var(--shadow-soft);
+            color: var(--text-primary);
         }
         .form-section-card h3 {
             font-size: 1.6rem;
-            color: var(--brand-forest);
+            color: var(--accent-gold-light);
             margin-bottom: 0.5rem;
             display: flex;
             align-items: center;
@@ -32,7 +35,7 @@
         .question-group {
             margin-bottom: 1.75rem;
             padding-bottom: 1.25rem;
-            border-bottom: 1px solid rgba(42, 72, 54, 0.06);
+            border-bottom: 1px solid rgba(235, 195, 125, 0.12);
         }
         .question-group:last-child {
             border-bottom: none;
@@ -41,26 +44,36 @@
         }
         .question-label {
             font-weight: 600;
-            color: var(--text-primary);
+            color: #FFFFFF;
             font-size: 1.05rem;
             margin-bottom: 0.75rem;
             display: block;
         }
         .radio-options {
             display: flex;
-            gap: 1.5rem;
+            gap: 1rem;
             flex-wrap: wrap;
         }
         .radio-label {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.55rem;
             cursor: pointer;
             font-size: 0.95rem;
             color: var(--text-secondary);
+            background: rgba(14, 16, 20, 0.7);
+            padding: 0.55rem 1rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(235, 195, 125, 0.22);
+            transition: var(--transition);
+        }
+        .radio-label:hover {
+            border-color: var(--accent-gold-champagne);
+            color: #FFFFFF;
+            background: rgba(235, 195, 125, 0.1);
         }
         .radio-label input {
-            accent-color: var(--brand-forest);
+            accent-color: var(--accent-gold);
             width: 18px;
             height: 18px;
         }
@@ -106,13 +119,13 @@
 
     <header class="form-page-header">
         <div class="container">
-            <div class="hero-profile" style="margin-bottom: 1.5rem; display: flex; justify-content: center; align-items: center;">
-                <div class="hero-avatar-circle" style="width: 110px; height: 110px; min-width: 110px; min-height: 110px; max-width: 110px; max-height: 110px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, var(--accent-gold) 0%, var(--brand-forest) 100%); box-shadow: 0 10px 25px rgba(42, 72, 54, 0.2); overflow: hidden; display: block;">
-                    <img src="julia-geneberg.jpg" alt="Julia Geneberg – Time Balance Mentorin & Begleiterin" class="hero-avatar-img" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 2px solid #FFF;">
+            <div class="hero-profile">
+                <div class="hero-avatar-circle" style="width: 110px; height: 110px;">
+                    <img src="julia-geneberg.jpg" alt="Julia Geneberg – Time Balance Mentorin & Begleiterin" class="hero-avatar-img">
                 </div>
             </div>
             <span class="section-tag">Analyse & Standortbestimmung (Punkt A)</span>
-            <h1 class="hero-title">Time Balance Diagnose-Fragebogen</h1>
+            <h1 class="hero-title">Time Balance <span class="gradient-text">Diagnose-Fragebogen</span></h1>
             <p class="hero-subtitle" style="max-width: 750px; margin: 0 auto;">
                 Bitte beantworte die folgenden Fragen ehrlich. Diese Auswertung hilft uns im 1:1 Mentoring, deine größten Potenziale zu identifizieren und deinen individuellen Weg zu gestalten.
             </p>
@@ -290,17 +303,17 @@
                     <span class="question-label">3. Was ist aktuell deine allergrößte Herausforderung im Alltag? (Kurzbeschreibung)</span>
                     <textarea id="diagChallenge" name="Groesste_Herausforderung" class="form-input form-textarea" rows="4" placeholder="Wo verlierst du derzeit die meiste Zeit, Energie oder Orientierung?"></textarea>
                 </div>
-            <div style="margin-bottom: 1.5rem; background: rgba(197, 160, 89, 0.12); padding: 1.1rem 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-gold);">
-                <label class="radio-label" style="font-weight: 600; color: var(--brand-forest);">
+            <div style="margin-bottom: 1.5rem; background: rgba(235, 195, 125, 0.1); padding: 1.1rem 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-gold);">
+                <label class="radio-label" style="font-weight: 600; color: var(--accent-gold-light); background: transparent; border: none; padding: 0;">
                     <input type="checkbox" id="sendCopyCheck" checked>
                     ✉️ Kopie dieser Antworten per E-Mail an mich senden (an deine oben eingegebene E-Mail-Adresse)
                 </label>
             </div>
 
             <!-- Datenschutz-Einwilligung -->
-            <label style="display: flex; align-items: flex-start; gap: 0.6rem; margin: 0 0 1.25rem; font-size: 0.9rem; line-height: 1.5; cursor: pointer; text-align: left;">
-                <input type="checkbox" name="Datenschutz_Einwilligung" value="Ja, akzeptiert" required style="margin-top: 0.25rem; width: 18px; height: 18px; min-width: 18px; accent-color: var(--brand-forest);">
-                <span>Ich habe die <a href="index.html#datenschutz" target="_blank" rel="noopener" style="color: var(--brand-emerald); font-weight: 600; text-decoration: underline;">Datenschutzerklärung</a> gelesen und bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und verarbeitet werden. Diese Einwilligung kann ich jederzeit per E-Mail widerrufen. *</span>
+            <label style="display: flex; align-items: flex-start; gap: 0.6rem; margin: 0 0 1.25rem; font-size: 0.9rem; line-height: 1.5; cursor: pointer; text-align: left; color: var(--text-secondary);">
+                <input type="checkbox" name="Datenschutz_Einwilligung" value="Ja, akzeptiert" required style="margin-top: 0.25rem; width: 18px; height: 18px; min-width: 18px; accent-color: var(--accent-gold);">
+                <span>Ich habe die <a href="index.html#datenschutz" target="_blank" rel="noopener" style="color: var(--accent-gold-champagne); font-weight: 600; text-decoration: underline;">Datenschutzerklärung</a> gelesen und bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und verarbeitet werden. Diese Einwilligung kann ich jederzeit per E-Mail widerrufen. *</span>
             </label>
 
             <button type="submit" class="btn btn-primary btn-lg btn-block shadow-soft">
@@ -310,24 +323,24 @@
 
         <div class="form-success-message text-center" id="diagSuccess" style="display: none; padding: 3rem 1.5rem;">
             <div class="success-icon">✨</div>
-            <h2 style="color: var(--brand-forest); font-size: 2.2rem; margin-bottom: 0.75rem;">
+            <h2 style="color: var(--accent-gold-light); font-size: 2.2rem; margin-bottom: 0.75rem;">
                 Vielen Dank, dass du dir die Zeit genommen hast, <span id="successName"></span>!
             </h2>
             <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 680px; margin: 0 auto 1.5rem; line-height: 1.6;">
                 Du hast den ersten wichtigen Schritt für deine innere Ruhe & Klarheit gemacht. Ich schaue mir deine Antworten persönlich an und freue mich sehr auf unser Gespräch!
             </p>
-            <p style="font-size: 0.95rem; color: var(--brand-forest); font-weight: 500; margin-bottom: 1.5rem;">
+            <p style="font-size: 0.95rem; color: var(--accent-gold-champagne); font-weight: 500; margin-bottom: 1.5rem;">
                 ✅ Deine Antworten wurden automatisch direkt an <strong>julia.time.balance@gmail.com</strong> übermittelt.
             </p>
 
-            <div style="background: #FFF; border: 1px solid var(--border-gold); border-radius: var(--radius-md); padding: 1.5rem; max-width: 750px; margin: 0 auto 2rem; text-align: left; box-shadow: var(--shadow-soft);">
+            <div style="background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: var(--radius-md); padding: 1.5rem; max-width: 750px; margin: 0 auto 2rem; text-align: left; box-shadow: var(--shadow-soft);">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
-                    <h4 style="margin: 0; color: var(--brand-forest);">📋 Deine Antworten in der Übersicht:</h4>
+                    <h4 style="margin: 0; color: var(--accent-gold-light);">📋 Deine Antworten in der Übersicht:</h4>
                     <button onclick="copySummaryText()" class="btn btn-outline" style="padding: 0.4rem 0.85rem; font-size: 0.85rem;" id="copyBtn">
                         📋 Kopie in Zwischenablage kopieren
                     </button>
                 </div>
-                <pre id="summaryDisplay" style="white-space: pre-wrap; font-family: monospace; font-size: 0.88rem; background: var(--bg-light); padding: 1.25rem; border-radius: 8px; border: 1px solid #E0DACE; max-height: 350px; overflow-y: auto; color: #222; line-height: 1.5;"></pre>
+                <pre id="summaryDisplay" style="white-space: pre-wrap; font-family: monospace; font-size: 0.88rem; background: var(--bg-input); padding: 1.25rem; border-radius: 8px; border: 1px solid rgba(235, 195, 125, 0.25); max-height: 350px; overflow-y: auto; color: var(--text-primary); line-height: 1.5;"></pre>
             </div>
 
             <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">

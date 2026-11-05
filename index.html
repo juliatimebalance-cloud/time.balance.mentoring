@@ -17,17 +17,10 @@
 </head>
 <body>
 
-    <!-- Top Announcement Banner for Mastermind -->
-    <div style="background: linear-gradient(135deg, #2A4836 0%, #1A3023 100%); color: #FFF; text-align: center; padding: 0.7rem 1rem; font-size: 0.95rem; font-weight: 500; border-bottom: 1px solid rgba(197, 160, 89, 0.4); position: relative; z-index: 101; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem;">
-        <span>✨ <strong>Kostenlose 4-Wochen Pilot-Mastermind:</strong> 0 € im Testlauf!</span>
-        <a href="fokusgruppe.html" style="display: inline-flex; align-items: center; gap: 0.35rem; background: #C5A059; color: #1E293B; font-weight: 700; padding: 0.35rem 1rem; border-radius: 50px; text-decoration: none; font-size: 0.85rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
-            Jetzt kostenlos anmelden →
-        </a>
-    </div>
-
     <!-- Subtle Organic Background Glows -->
     <div class="bg-glow glow-light-1"></div>
     <div class="bg-glow glow-light-2"></div>
+    <div class="bg-glow glow-light-3"></div>
 
     <!-- Navigation Bar -->
     <nav class="navbar" id="navbar">
@@ -36,20 +29,22 @@
                 <div class="logo-icon-wrapper">
                     <!-- Custom Time Balance Clock Logo Icon -->
                     <svg class="logo-clock-svg" viewBox="0 0 100 100" width="38" height="38">
-                        <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="3" opacity="0.2"/>
+                        <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.3"/>
                         <circle cx="50" cy="50" r="44" fill="none" stroke="url(#goldGradient)" stroke-width="3" stroke-dasharray="276" stroke-dashoffset="60"/>
                         <!-- Clock Hands -->
                         <line x1="50" y1="50" x2="50" y2="24" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
                         <line x1="50" y1="50" x2="68" y2="50" stroke="url(#goldGradient)" stroke-width="3.5" stroke-linecap="round"/>
                         <!-- Center Balance Sphere -->
-                        <circle cx="50" cy="50" r="5" fill="currentColor"/>
+                        <circle cx="50" cy="50" r="5" fill="url(#goldGradient)"/>
                         <!-- Gentle orbit dots -->
-                        <circle cx="50" cy="12" r="3" fill="#D4AF37"/>
-                        <circle cx="88" cy="50" r="3" fill="#2A4836"/>
+                        <circle cx="50" cy="12" r="3" fill="#FFE8BE"/>
+                        <circle cx="88" cy="50" r="3" fill="#EBC37D"/>
                         <defs>
                             <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#D4AF37"/>
-                                <stop offset="100%" stop-color="#B8860B"/>
+                                <stop offset="0%" stop-color="#FFE8BE"/>
+                                <stop offset="40%" stop-color="#EBC37D"/>
+                                <stop offset="80%" stop-color="#C5A059"/>
+                                <stop offset="100%" stop-color="#B98741"/>
                             </linearGradient>
                         </defs>
                     </svg>
@@ -60,7 +55,6 @@
                 </div>
             </a>
             <div class="nav-links">
-                <a href="fokusgruppe.html" style="color: var(--accent-gold); font-weight: 700;">✨ Pilot-Mastermind</a>
                 <a href="#philosophie">Philosophie</a>
                 <a href="#ueber-mich">Über mich</a>
                 <a href="#bausteine">4 Bausteine</a>
@@ -73,9 +67,9 @@
     <!-- Hero Section -->
     <header class="hero">
         <div class="container hero-container">
-            <div class="hero-profile" style="margin-bottom: 1.5rem; display: flex; justify-content: center; align-items: center;">
-                <div class="hero-avatar-circle" style="width: 120px; height: 120px; min-width: 120px; min-height: 120px; max-width: 120px; max-height: 120px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, var(--accent-gold) 0%, var(--brand-forest) 100%); box-shadow: 0 10px 25px rgba(42, 72, 54, 0.2); overflow: hidden; display: block;">
-                    <img src="julia-geneberg.jpg" alt="Julia Geneberg – Time Balance Mentorin & Begleiterin" class="hero-avatar-img" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 2px solid #FFF;">
+            <div class="hero-profile">
+                <div class="hero-avatar-circle">
+                    <img src="julia-geneberg.jpg" alt="Julia Geneberg – Time Balance Mentorin & Begleiterin" class="hero-avatar-img">
                 </div>
             </div>
             <div class="hero-badge">
@@ -89,19 +83,19 @@
                 Das bewährte <strong>Time Balance System</strong> von Julia Geneberg. Raus aus dem reaktiven Stress-Hamsterrad – hinein in mehr <strong>Lebensfreude, Gelassenheit und volle Energie</strong>.
             </p>
             <div class="hero-actions">
-                <a href="fokusgruppe.html" class="btn btn-primary btn-lg shadow-soft" style="background: linear-gradient(135deg, #C5A059 0%, #2A4836 100%); border: none;">
-                    <span>✨ Pilot-Mastermind (0 €)</span>
+                <a href="#angebote" class="btn btn-primary btn-lg shadow-soft">
+                    <span>Angebote entdecken</span>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
-                <a href="#angebote" class="btn btn-outline btn-lg">Angebote entdecken</a>
+                <a href="#kontakt" class="btn btn-outline btn-lg">Erstgespräch vereinbaren</a>
             </div>
             
             <!-- Key Pillars Overview -->
             <div class="hero-pillars-preview">
                 <div class="pillar-pill">⚡ Energiemanagement</div>
-                <div class="pillar-pill">💡 Klarheit im Kopf</div>
-                <div class="pillar-pill">🌿 Ordnung im Alltag</div>
-                <div class="pillar-pill">⚖️ Balance</div>
+                <div class="pillar-pill">📐 Struktur & Klarheit</div>
+                <div class="pillar-pill">🌸 Weibliche Leichtigkeit</div>
+                <div class="pillar-pill">💡 Praktische Impulse</div>
             </div>
         </div>
     </header>
@@ -217,10 +211,15 @@
                     <div class="glass-card module-card">
                         <div class="module-number">Baustein 01</div>
                         <div class="module-header">
-                            <div class="module-icon">⚡</div>
-                            <h3>Energiemanagement</h3>
+                            <div class="module-gold-icon-wrapper">
+                                <img src="icons/icon_energiemanagement.png" alt="Energiemanagement Icon" class="module-gold-icon">
+                            </div>
+                            <div>
+                                <span class="module-category">Ressourcen & Vitalität</span>
+                                <h3>Energiemanagement</h3>
+                            </div>
                         </div>
-                        <p class="module-desc">Fülle deine Ressourcen-Depots auf. Lerne schonenden Umgang mit deiner Energie und schließe unsichtbare Energieschlupflöcher im Alltag.</p>
+                        <p class="module-desc">Fülle deine Ressourcen-Depots auf. Lerne den achtsamen Umgang mit deiner Energie und schließe unsichtbare Energieschlupflöcher im Alltag.</p>
                         <ul class="module-topics">
                             <li>Neue Norm des Ressourcen-Zustands</li>
                             <li>Schonender Umgang mit Reizen & Reizüberflutung</li>
@@ -232,14 +231,19 @@
                     <div class="glass-card module-card">
                         <div class="module-number">Baustein 02</div>
                         <div class="module-header">
-                            <div class="module-icon">💡</div>
-                            <h3>Klarheit im Kopf</h3>
+                            <div class="module-gold-icon-wrapper">
+                                <img src="icons/icon_struktur.png" alt="Struktur & Klarheit Icon" class="module-gold-icon">
+                            </div>
+                            <div>
+                                <span class="module-category">Fokus & Systeme</span>
+                                <h3>Struktur & Klarheit</h3>
+                            </div>
                         </div>
-                        <p class="module-desc">Forme einen starken, stabilen inneren Kern. Befreie dich vom inneren Kritiker und richte deine Ziele an deinen echten Werten aus.</p>
+                        <p class="module-desc">Klare Systeme, die deinen Kopf befreien. Schaffe ein flexibles Planungssystem und ein aufgeräumtes Umfeld für maximale Übersicht.</p>
                         <ul class="module-topics">
-                            <li>Wertesystem-Audit (Grund- & Zusatzwerte)</li>
-                            <li>Aktivierung deiner inneren Anteile</li>
-                            <li>Das „Traum – Ziel – Plan“ System (TZP)</li>
+                            <li>Flexibles GTD-Planungssystem (Getting Things Done)</li>
+                            <li>Entrümpelung & harmonische Raumorganisation</li>
+                            <li>Optimierung von Haushalts- & Berufsroutinen</li>
                         </ul>
                     </div>
 
@@ -247,14 +251,19 @@
                     <div class="glass-card module-card">
                         <div class="module-number">Baustein 03</div>
                         <div class="module-header">
-                            <div class="module-icon">📋</div>
-                            <h3>Ordnung im Alltag</h3>
+                            <div class="module-gold-icon-wrapper">
+                                <img src="icons/icon_weibliche_leichtigkeit.png" alt="Weibliche Leichtigkeit Icon" class="module-gold-icon">
+                            </div>
+                            <div>
+                                <span class="module-category">Intuition & Harmonie</span>
+                                <h3>Weibliche Leichtigkeit</h3>
+                            </div>
                         </div>
-                        <p class="module-desc">Schaffe ein flexibles Planungssystem, das dir hilft, alle Aufgaben stressfrei und mit Leichtigkeit zu bewältigen.</p>
+                        <p class="module-desc">Raus aus dem ständigen Abarbeiten und reinen Funktionieren. Verbinde deine innere Stärke mit Gelassenheit, Genuss und weiblicher Intuition.</p>
                         <ul class="module-topics">
-                            <li>Flexibles GTD-Planungssystem (Getting Things Done)</li>
-                            <li>Entrümpelung & Raumorganisation</li>
-                            <li>Optimierung von Haushalts- & Routineaufgaben</li>
+                            <li>Balance zwischen Tun & Sein (Yin & Yang)</li>
+                            <li>Befreiung von Perfektionismus & Erwartungsdruck</li>
+                            <li>Echte Selbstfürsorge ohne schlechtes Gewissen</li>
                         </ul>
                     </div>
 
@@ -262,14 +271,19 @@
                     <div class="glass-card module-card">
                         <div class="module-number">Baustein 04</div>
                         <div class="module-header">
-                            <div class="module-icon">⚖️</div>
-                            <h3>Balance & Lebensfreude</h3>
+                            <div class="module-gold-icon-wrapper">
+                                <img src="icons/icon_praktische_impulse.png" alt="Praktische Impulse Icon" class="module-gold-icon">
+                            </div>
+                            <div>
+                                <span class="module-category">Alltag & Flow</span>
+                                <h3>Praktische Impulse</h3>
+                            </div>
                         </div>
-                        <p class="module-desc">Lebe im Flow. Erstelle deine persönliche Balance-Formel und bringe wieder Sinnlichkeit, Genuss und Lebendigkeit in deinen Tag.</p>
+                        <p class="module-desc">Sofort umsetzbare Werkzeuge für deinen Alltag. Vom Traum zum konkreten Wochenplan – mit Freude, Fokus und spürbaren Erfolgen.</p>
                         <ul class="module-topics">
-                            <li>Analyse deines persönlichen Lebensrads</li>
-                            <li>Planung nach deinen Aktivitäts-Peaks</li>
-                            <li>Alltagsfreude & Jahresfestkalender</li>
+                            <li>Das „Traum – Ziel – Plan“ System (TZP)</li>
+                            <li>Planung nach persönlichen Energie-Peaks</li>
+                            <li>Jahresfestkalender & bewusste Alltagsanker</li>
                         </ul>
                     </div>
                 </div>
@@ -393,13 +407,13 @@
 
                         <!-- Direct Receiver Config Option -->
                         <div class="form-note">
-                            <span>📧 E-Mail: <strong>julia.time.balance@gmail.com</strong> | 💬 Telegram: <a href="https://t.me/JuliaGeneberg" target="_blank" rel="noopener" style="color: var(--brand-emerald); font-weight: 600;">@JuliaGeneberg</a></span>
+                            <span>📧 E-Mail: <strong>julia.time.balance@gmail.com</strong> | 💬 Telegram: <a href="https://t.me/JuliaGeneberg" target="_blank" rel="noopener" style="color: var(--accent-gold-champagne); font-weight: 600;">@JuliaGeneberg</a></span>
                         </div>
 
                         <!-- Datenschutz-Einwilligung -->
                         <label class="consent-check" style="display: flex; align-items: flex-start; gap: 0.6rem; margin: 1rem 0 1.25rem; font-size: 0.9rem; line-height: 1.5; cursor: pointer; text-align: left;">
-                            <input type="checkbox" name="Datenschutz_Einwilligung" value="Ja, akzeptiert" required style="margin-top: 0.25rem; width: 18px; height: 18px; min-width: 18px; accent-color: var(--brand-forest);">
-                            <span>Ich habe die <a href="#datenschutz" class="open-datenschutz" style="color: var(--brand-emerald); font-weight: 600; text-decoration: underline;">Datenschutzerklärung</a> gelesen und bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und verarbeitet werden. Diese Einwilligung kann ich jederzeit per E-Mail widerrufen. *</span>
+                            <input type="checkbox" name="Datenschutz_Einwilligung" value="Ja, akzeptiert" required style="margin-top: 0.25rem; width: 18px; height: 18px; min-width: 18px; accent-color: var(--accent-gold);">
+                            <span>Ich habe die <a href="#datenschutz" class="open-datenschutz" style="color: var(--accent-gold-champagne); font-weight: 600; text-decoration: underline;">Datenschutzerklärung</a> gelesen und bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert und verarbeitet werden. Diese Einwilligung kann ich jederzeit per E-Mail widerrufen. *</span>
                         </label>
 
                         <button type="submit" class="btn btn-primary btn-lg btn-block shadow-soft">
@@ -410,9 +424,9 @@
                         <div class="success-icon">✨</div>
                         <h3>Vielen Dank für deine Nachricht!</h3>
                         <p>Ich habe deine Anfrage erhalten und werde mich ganz bald persönlich bei dir melden.</p>
-                        <div style="margin-top: 1.25rem; padding: 1.25rem; background: rgba(197, 160, 89, 0.12); border-radius: var(--radius-md); border: 1px solid var(--accent-gold);">
-                            <strong>💡 Tipp zur Vorbereitung:</strong><br>
-                            Fülle gerne schon vorab deinen kostenlosen <a href="fragebogen.html" target="_blank" style="color: var(--brand-forest); text-decoration: underline; font-weight: 700;">Time Balance Fragebogen</a> aus. So lernen wir deine Situation vorab kennen und nutzen deine 30 Minuten optimal!
+                        <div style="margin-top: 1.25rem; padding: 1.25rem; background: rgba(235, 195, 125, 0.1); border-radius: var(--radius-md); border: 1px solid var(--border-gold);">
+                            <strong style="color: var(--accent-gold-light);">💡 Tipp zur Vorbereitung:</strong><br>
+                            Fülle gerne schon vorab deinen kostenlosen <a href="fragebogen.html" target="_blank" style="color: var(--accent-gold-champagne); text-decoration: underline; font-weight: 700;">Time Balance Fragebogen</a> aus. So lernen wir deine Situation vorab kennen und nutzen deine 30 Minuten optimal!
                         </div>
                     </div>
                 </div>
