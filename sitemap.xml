@@ -1,23 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Hinweis: Trage deine fertige Domain (z. B. https://deine-domain.de/) vor den Dateinamen ein, sobald die Seite live ist -->
   <url>
-    <loc>https://time-balance.de/</loc>
+    <loc>https://juliatimebalance-cloud.github.io/time.balance.mentoring/</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://time-balance.de/fragebogen.html</loc>
+    <loc>https://juliatimebalance-cloud.github.io/time.balance.mentoring/fragebogen.html</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://time-balance.de/impressum.html</loc>
+    <loc>https://juliatimebalance-cloud.github.io/time.balance.mentoring/feedback.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://juliatimebalance-cloud.github.io/time.balance.mentoring/impressum.html</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://time-balance.de/datenschutz.html</loc>
+    <loc>https://juliatimebalance-cloud.github.io/time.balance.mentoring/datenschutz.html</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.3</priority>
   </url>
