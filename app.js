@@ -12,7 +12,7 @@ function setupOfferSelection() {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
             const chosenOffer = btn.getAttribute('data-offer');
-            
+
             if (contactSelect && chosenOffer) {
                 contactSelect.value = chosenOffer;
             }
@@ -24,17 +24,23 @@ function setupOfferSelection() {
     });
 }
 
-// Handle Contact Form Submission
+// Handle Contact Form Submission with honest error handling
 window.handleContactSubmit = async function(e) {
     e.preventDefault();
 
     const contactForm = document.getElementById('contactForm');
     const successMsg = document.getElementById('formSuccessMessage');
-
+    const errorMsg = document.getElementById('formErrorMessage');
     const submitBtn = contactForm ? contactForm.querySelector('button[type="submit"]') : null;
+    const originalBtnText = submitBtn ? submitBtn.innerText : 'Nachricht absenden';
+
+    if (errorMsg) {
+        errorMsg.style.display = 'none';
+    }
+
     if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerText = 'Wird gesendet... ⏳';
+        submitBtn.innerText = 'Wird gesendet...';
     }
 
     const formData = new FormData(contactForm);
@@ -47,61 +53,28 @@ window.handleContactSubmit = async function(e) {
 
         const result = await response.json();
 
-        if (contactForm && successMsg) {
-            contactForm.style.display = 'none';
-            successMsg.style.display = 'block';
-            successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (response.ok && result.success) {
+            if (contactForm && successMsg) {
+                contactForm.style.display = 'none';
+                successMsg.style.display = 'block';
+                successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            return;
         }
+
+        throw new Error(result.message || 'Absenden fehlgeschlagen');
     } catch (err) {
-        console.error(err);
-        if (contactForm && successMsg) {
-            contactForm.style.display = 'none';
-            successMsg.style.display = 'block';
-            successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        console.error('Kontaktformular-Fehler:', err);
+        if (errorMsg) {
+            errorMsg.style.display = 'block';
+            errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerText = originalBtnText;
         }
     }
 };
-
-// Modals Setup (Impressum & Datenschutz)
-function setupModals() {
-    const modalImpressum = document.getElementById('modalImpressum');
-    const modalDatenschutz = document.getElementById('modalDatenschutz');
-
-    const openImpressum = document.getElementById('openImpressum');
-    const openDatenschutz = document.getElementById('openDatenschutz');
-
-    const closeImpressumBtn = document.getElementById('closeImpressumBtn');
-    const closeImpressumOverlay = document.getElementById('closeImpressumOverlay');
-
-    const closeDatenschutzBtn = document.getElementById('closeDatenschutzBtn');
-    const closeDatenschutzOverlay = document.getElementById('closeDatenschutzOverlay');
-
-    // Open Impressum
-    if (openImpressum && modalImpressum) {
-        openImpressum.addEventListener('click', (e) => {
-            e.preventDefault();
-            modalImpressum.setAttribute('aria-hidden', 'false');
-        });
-    }
-
-    // Open Datenschutz
-    if (openDatenschutz && modalDatenschutz) {
-        openDatenschutz.addEventListener('click', (e) => {
-            e.preventDefault();
-            modalDatenschutz.setAttribute('aria-hidden', 'false');
-        });
-    }
-
-    // Close Impressum
-    const hideImpressum = () => modalImpressum && modalImpressum.setAttribute('aria-hidden', 'true');
-    if (closeImpressumBtn) closeImpressumBtn.addEventListener('click', hideImpressum);
-    if (closeImpressumOverlay) closeImpressumOverlay.addEventListener('click', hideImpressum);
-
-    // Close Datenschutz
-    const hideDatenschutz = () => modalDatenschutz && modalDatenschutz.setAttribute('aria-hidden', 'true');
-    if (closeDatenschutzBtn) closeDatenschutzBtn.addEventListener('click', hideDatenschutz);
-    if (closeDatenschutzOverlay) closeDatenschutzOverlay.addEventListener('click', hideDatenschutz);
-}
 
 // Dynamic Footer Year
 function setupYear() {
@@ -129,7 +102,6 @@ function checkSuccessURL() {
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
     setupOfferSelection();
-    setupModals();
     setupYear();
     checkSuccessURL();
 });
