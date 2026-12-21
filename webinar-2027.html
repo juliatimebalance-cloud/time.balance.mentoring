@@ -937,6 +937,35 @@
             margin-bottom: 0.9rem;
         }
 
+        .success-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin: 1.4rem 0 1.2rem;
+        }
+
+        .btn-outline-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.95rem 1.55rem;
+            border-radius: var(--radius);
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            font-family: var(--sans);
+            font-size: 0.96rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-outline-gold:hover {
+            background: rgba(235, 195, 125, 0.14);
+            color: #FFFFFF;
+        }
+
         .reg-side-card {
             background: var(--bg-obsidian);
             border: 1px solid var(--line);
@@ -1524,8 +1553,14 @@
                     <div class="form-success" id="webinarSuccess" role="status">
                         <h3>Dein Platz ist reserviert!</h3>
                         <p>Wie schön, dass du am <strong>Sonntag, 27. Dezember 2026 um 10:00 Uhr</strong> dabei bist.</p>
-                        <p>Ich schicke dir den <strong>Google-Meet-Link</strong> sowie dein druckfertiges <strong>Begleit-Workbook (13 Seiten)</strong> persönlich per E-Mail zu. Trag dir den Termin am besten direkt im Kalender ein!</p>
-                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;">
+                        <p>Deine persönliche Bestätigungs-E-Mail mit dem <strong>Google-Meet-Link</strong> ist auf dem Weg zu dir (schau bei Bedarf kurz in den Spam-Ordner). Außerdem erinnere ich dich 1 Tag vorher, 1 Stunde vorher und 10 Minuten vor dem Start.</p>
+
+                        <div class="success-actions">
+                            <a href="workbook-2027.pdf" download="Workbook_Dein_Jahr_2027_Julia_Geneberg.pdf" class="btn-gold" style="padding: 0.95rem 1.65rem; font-size: 0.96rem;">Begleit-Workbook herunterladen (PDF)</a>
+                            <button type="button" class="btn-outline-gold" id="downloadIcsBtn">Termin in Kalender speichern (.ics)</button>
+                        </div>
+
+                        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0;">
                             Fragen vorab? Schreib mir jederzeit über <a href="https://t.me/JuliaGeneberg" target="_blank" rel="noopener" class="gold-link">Telegram (@JuliaGeneberg)</a> oder an <a href="mailto:julia.time.balance@gmail.com" class="gold-link">julia.time.balance@gmail.com</a>.
                         </p>
                     </div>
@@ -1609,9 +1644,13 @@
 
     <script>
         // ==========================================================================
-        // KONFIGURATION: Datum & Uhrzeit hier zentral änderbar (ISO 8601 mit MEZ +01:00)
+        // KONFIGURATION: Datum, Google Apps Script & Google-Meet-Link zentral änderbar
         // ==========================================================================
-        const WEBINAR_DATE_ISO = '2026-12-27T10:00:00+01:00';
+        const WEBINAR_DATE_ISO  = '2026-12-27T10:00:00+01:00';
+        // >>> Nach dem Einrichten von WEBINAR_EMAIL_AUTOMATION_SCRIPT.gs hier deine /exec Web-App-URL eintragen:
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzO77i-MdFXPj8wnDktnzuS6UIJLYWh0j-0zrQY7_ok_Granw3SYoF4nu6ZLj_UcU6-/exec';
+        // >>> Optional: Dein Google-Meet-Link für den Kalendereintrag (.ics):
+        const GOOGLE_MEET_LINK  = 'https://meet.google.com/zci-nmty-fty';
 
         // Live-Countdown aktualisieren
         (function initCountdown() {
@@ -1642,7 +1681,42 @@
         const yearEl = document.getElementById('year');
         if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-        // Anmeldeformular über Web3Forms (identisch zur Hauptseite)
+        // Kalendereintrag (.ics) erzeugen & herunterladen
+        const icsBtn = document.getElementById('downloadIcsBtn');
+        if (icsBtn) {
+            icsBtn.addEventListener('click', () => {
+                const meetLine = GOOGLE_MEET_LINK
+                    ? 'Google-Meet-Zugang: ' + GOOGLE_MEET_LINK + '\\n'
+                    : 'Den Google-Meet-Link findest du in deiner Bestätigungs-E-Mail.\\n';
+                const ics = [
+                    'BEGIN:VCALENDAR',
+                    'VERSION:2.0',
+                    'PRODID:-//Time Balance Mentoring//Webinar 2027//DE',
+                    'BEGIN:VEVENT',
+                    'UID:timebalance-webinar-2027@juliageneberg',
+                    'DTSTAMP:20261221T100000Z',
+                    'DTSTART:20261227T090000Z',
+                    'DTEND:20261227T103000Z',
+                    'SUMMARY:Live-Webinar: Dein Jahr 2027 – Selbstführung statt Fremdsteuerung (Julia Geneberg)',
+                    'DESCRIPTION:' + meetLine + 'Begleit-Workbook (PDF): https://juliatimebalance-cloud.github.io/time.balance.mentoring/workbook-2027.pdf',
+                    'LOCATION:' + (GOOGLE_MEET_LINK || 'Online via Google Meet'),
+                    'END:VEVENT',
+                    'END:VCALENDAR'
+                ].join('\r\n');
+                const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'Webinar_Dein_Jahr_2027_Julia_Geneberg.ics';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+            });
+        }
+
+        // Anmeldeformular: sendet an Google Apps Script (automatische Bestätigung + 3 Erinnerungen)
+        // und nutzt Web3Forms zuverlässig als Backup!
         const form = document.getElementById('webinarForm');
         const submitBtn = document.getElementById('webinarSubmitBtn');
         const successBox = document.getElementById('webinarSuccess');
@@ -1662,20 +1736,45 @@
                 submitBtn.disabled = true;
                 submitBtn.textContent = 'Platz wird reserviert …';
 
-                try {
-                    const res = await fetch('https://api.web3forms.com/submit', {
-                        method: 'POST',
-                        body: new FormData(form)
-                    });
-                    const data = await res.json();
+                const formData = new FormData(form);
 
-                    if (res.ok && data.success) {
+                try {
+                    let ok = false;
+
+                    // 1. Google Apps Script (schreibt ins Sheet + schickt sofort Bestätigungs-Mail & plant 3 Erinnerungen)
+                    if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/')) {
+                        const params = new URLSearchParams();
+                        params.append('Vorname', formData.get('Vorname') || '');
+                        params.append('email', formData.get('email') || '');
+                        params.append('Wunsch_oder_Frage_2027', formData.get('Wunsch_oder_Frage_2027') || '');
+                        await fetch(GOOGLE_SCRIPT_URL, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+                            body: params.toString()
+                        });
+                        ok = true;
+                    }
+
+                    // 2. Web3Forms als zuverlässiges Backup (oder Hauptweg, solange GOOGLE_SCRIPT_URL noch leer ist)
+                    try {
+                        const res = await fetch('https://api.web3forms.com/submit', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        const data = await res.json();
+                        if (res.ok && data.success) ok = true;
+                    } catch (backupErr) {
+                        if (!ok) throw backupErr;
+                    }
+
+                    if (ok) {
                         form.style.display = 'none';
                         successBox.style.display = 'block';
                         successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         return;
                     }
-                    throw new Error(data.message || 'Fehler beim Absenden');
+                    throw new Error('Absenden fehlgeschlagen');
                 } catch (err) {
                     errorBox.style.display = 'block';
                     submitBtn.disabled = false;
