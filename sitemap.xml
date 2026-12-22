@@ -2,8 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://juliatimebalance-cloud.github.io/time.balance.mentoring/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://juliatimebalance-cloud.github.io/time.balance.mentoring/materialien.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://juliatimebalance-cloud.github.io/time.balance.mentoring/fragebogen.html</loc>
