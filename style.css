@@ -361,7 +361,7 @@ a {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    max-width: 940px;
+    max-width: 1060px;
 }
 
 .hero-profile {
@@ -436,6 +436,7 @@ a {
     letter-spacing: -0.02em;
     margin-bottom: 1.5rem;
     color: #FFFFFF;
+    max-width: 920px;
 }
 
 .hero-subtitle {
@@ -455,13 +456,13 @@ a {
     gap: 1.25rem;
     flex-wrap: wrap;
     justify-content: center;
-    margin-bottom: 3.5rem;
+    margin-bottom: 0.9rem;
 }
 
 .hero-pillars-preview {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    gap: 0.85rem;
     justify-content: center;
     padding-top: 2rem;
     border-top: 1px solid rgba(235, 195, 125, 0.2);
@@ -471,15 +472,18 @@ a {
 .pillar-pill {
     background: rgba(22, 25, 31, 0.88);
     border: 1px solid rgba(235, 195, 125, 0.3);
-    padding: 0.6rem 1.35rem;
+    padding: 0.6rem 1.05rem;
     border-radius: var(--radius-md);
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     color: #FFFFFF;
+    text-decoration: none;
+    white-space: nowrap;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
+    justify-content: center;
+    gap: 0.55rem;
     transition: var(--transition);
 }
 
@@ -1303,14 +1307,34 @@ a {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
-@media (max-width: 900px) {
+@media (max-width: 980px) {
+    .nav-links {
+        gap: 1.1rem;
+    }
+
+    .nav-links a,
+    .logo-title,
+    .logo-subtitle {
+        white-space: nowrap;
+    }
+
     .hero-pillars-preview {
-        flex-direction: column;
-        align-items: center;
+        grid-template-columns: repeat(2, minmax(220px, 280px));
+        gap: 0.85rem 1rem;
+    }
+
+    .pillar-pill {
+        width: 100%;
     }
     
     .contact-wrapper {
         padding: 2rem 1.5rem;
+    }
+}
+
+@media (max-width: 840px) {
+    .nav-links a:not(.btn) {
+        display: none;
     }
 }
 
@@ -1392,6 +1416,11 @@ a {
         width: 100%;
     }
 
+    .hero-pillars-preview {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+    }
+
     .btn-lg {
         width: 100%;
     }
@@ -1401,9 +1430,11 @@ a {
    Hero Microcopy, Process Steps, FAQ, Legal Pages & Form Helpers
    ========================================================================== */
 .hero-microcopy {
-    margin-top: 0.9rem;
+    margin-top: 0;
+    margin-bottom: 2.6rem;
     font-size: 0.9rem;
-    color: var(--text-muted);
+    color: #B4B8C2;
+    letter-spacing: 0.01em;
 }
 
 .offer-btn-group {
